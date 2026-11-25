@@ -11,6 +11,8 @@ issues kept coming back: events shipped under different names than the spec, cus
 inside event attributes, casing inconsistencies, and test traffic landing in the wrong workspace.
 This is a clean-room, vendor-neutral version of that audit, built to run automatically.
 
+Part of my [QA & SDET portfolio](https://github.com/Mcube333/portfolio), alongside the [Playwright](https://github.com/Mcube333/playwright-java-showcase), [Appium](https://github.com/Mcube333/appium-java-mobile-showcase) and [k6](https://github.com/Mcube333/k6-performance-showcase) projects.
+
 ## Two ways to use it
 
 **1. Offline, on a HAR capture (any app, any platform)**
@@ -130,6 +132,10 @@ validator-playwright/           live capture in Playwright tests
 samples/                        tracking plan + clean and buggy HAR captures (fake data)
 ```
 
+## Prerequisites
+
+JDK 17+ and Maven. The browser tests in `validator-playwright` also need Chromium, installed once as shown under "Build and run".
+
 ## Build and run
 
 ```bash
@@ -141,6 +147,18 @@ open reports/tracking-audit.html
 
 First run of the browser tests: install Chromium once with
 `mvn -pl validator-playwright exec:java -e -D exec.mainClass=com.microsoft.playwright.CLI -D exec.args="install chromium"`.
+
+## CI
+
+`.github/workflows/ci.yml` runs on every push to `main` and every pull request:
+1. PII check on the source (`scripts/pii-check.sh`).
+2. Installs Chromium and runs the unit and browser tests (`mvn verify`).
+3. Audits the sample captures with the CLI. The clean capture must pass, and the buggy capture must exit with code `1`, which proves the gate works.
+4. Uploads the HTML audit reports as a build artifact.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
 
 ## Author
 
