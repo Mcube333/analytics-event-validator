@@ -13,6 +13,16 @@ This is a clean-room, vendor-neutral version of that audit, built to run automat
 
 Part of my [QA & SDET portfolio](https://github.com/Mcube333/portfolio), alongside the [Playwright](https://github.com/Mcube333/playwright-java-showcase), [Appium](https://github.com/Mcube333/appium-java-mobile-showcase) and [k6](https://github.com/Mcube333/k6-performance-showcase) projects.
 
+<p align="center">
+  <a href="#two-ways-to-use-it">Usage</a> ·
+  <a href="#what-it-catches">Rules</a> ·
+  <a href="#sample-output">Sample Output</a> ·
+  <a href="#tracking-plan-format">Spec Format</a> ·
+  <a href="#project-structure">Structure</a> ·
+  <a href="#build-and-run">Run</a> ·
+  <a href="#ci">CI</a>
+</p>
+
 ## Two ways to use it
 
 **1. Offline, on a HAR capture (any app, any platform)**
